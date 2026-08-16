@@ -1,0 +1,14 @@
+export default {
+  async fetch(request, env, ctx) {
+    const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我的站点</title>
+<style>body{display:flex;align-items:center;justify-content:center;height:100vh;background:#0f172a;color:#fff;font-size:22px;text-align:center}</style>
+</head>
+<body>👋 Hello from Cloudflare Worker</body>
+</html>`
+    return new Response(html, {headers:{"Content-Type":"text/html;charset=utf-8"}})
+  }
+}
