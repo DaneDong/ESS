@@ -1,0 +1,58 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的站点</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f1f5f9;
+            text-align: center;
+            padding: 2rem;
+        }
+        .card {
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        a {
+            display: inline-block;
+            padding: 0.8rem 1.6rem;
+            background: #38bdf8;
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        a:hover {
+            background: #7dd3fc;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>👋 欢迎来到我的网站</h1>
+        <p>这个页面托管在 Cloudflare Pages，绑定了你自己的域名。<br>直接修改 index.html 就能换成你想要的内容。</p>
+        <a href="#">了解更多</a>
+    </div>
+</body>
+</html>
