@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const stats = [
+  { value: '15S', label: 'LiFePO4' },
+  { value: '48 V', label: 'nominal · 36–60 V' },
+  { value: '100 A', label: 'continuous' },
+  { value: '−20…70 °C', label: 'operating' },
+] as const;
+
+const features = [
+  {
+    title: 'Cell protection',
+    text: 'Overcharge, over-discharge, overcurrent, short circuit and reverse-connection protection.',
+  },
+  {
+    title: 'Temperature',
+    text: 'High and low temperature protection; operating range −20…70 °C.',
+  },
+  {
+    title: 'Balancing',
+    text: 'Cell balancing across the 15S string.',
+  },
+  {
+    title: 'Communication',
+    text: 'RS485 + RS232 on an RJ45 (8P8C) port; Modbus-RTU based protocol tables.',
+  },
+  {
+    title: 'Parallel operation',
+    text: 'RS485 parallel communication, address 0–63 set by DIP switch.',
+  },
+  {
+    title: 'Dry contacts',
+    text: '2 dry-contact outputs for alarms or external control.',
+  },
+] as const;
+
+const specs = [
+  ['Chemistry', 'LiFePO4 (LFP)'],
+  ['Configuration', '15S'],
+  ['Operating voltage', '36–60 V'],
+  ['Charge voltage', '54 V nominal, 60 V max'],
+  ['Continuous charge current', '100 A (120 A max)'],
+  ['Continuous discharge current', '100 A (120 A max)'],
+  ['Pack capacity setting', '100 Ah default, configurable'],
+  ['Communication', 'RS485 + RS232 (RJ45, 8P8C), Modbus-RTU'],
+  ['Parallel operation', 'RS485, address 0–63 (DIP switch)'],
+  ['Dry-contact outputs', '2'],
+  ['Operating temperature', '−20…70 °C'],
+  ['Dimensions', '260 × 100 × 47.9 mm'],
+  ['MOQ', '20 pcs'],
+  ['Lead time', '15 days'],
+] as const;
+---
+
+<Base
+  title="BA435-N | Energy Storage Science"
+  description="BA435-N 15S LiFePO4 battery management system — 100 A continuous, 36–60 V, RS485 + RS232 (Modbus-RTU), 260 × 100 × 47.9 mm."
+>
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
+    <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">
+      15S LiFePO4 BMS
+    </p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">
+      Battery management for 48 V backup power.
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-600">
+      100 A continuous charge and discharge across a 36–60 V pack, with RS485 + RS232 and
+      Modbus-RTU, measuring 260 × 100 × 47.9 mm.
+    </p>
+    <p class="mt-4 text-sm text-gray-500">Model BA435-N · 15S · 100 A</p>
+
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="rounded-lg border border-gray-200 p-6 text-center">
+            <dt class="text-xs uppercase tracking-wide text-gray-500">{stat.label}</dt>
+            <dd class="mt-1 text-2xl font-semibold">{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h2 class="mt-14 text-2xl font-semibold">Protection and functions</h2>
+    <p class="mt-2 text-gray-600">What the board does inside a 15S telecom or storage pack.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => (
+          <div class="rounded-lg border border-gray-200 p-6">
+            <h3 class="font-semibold">{feature.title}</h3>
+            <p class="mt-2 text-sm text-gray-600">{feature.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold">Specifications</h2>
+    <p class="mt-2 text-gray-600">Values as stated in the current datasheet.</p>
+    <dl class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200">
+      {
+        specs.map(([term, detail]) => (
+          <div class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-2 sm:gap-4">
+            <dt class="text-sm text-gray-500">{term}</dt>
+            <dd class="text-sm font-medium">{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-14 rounded-lg bg-gray-50 p-8">
+      <h2 class="text-2xl font-semibold">Ordering</h2>
+      <p class="mt-2 text-gray-600">
+        MOQ 20 pcs · Lead time 15 days. Samples: 1 unit max, charged, freight at buyer's cost;
+        sample fee deductible from the first bulk order.
+      </p>
+      <p class="mt-4 text-gray-600">
+        Full parameter lists, protocol tables and protection thresholds are in the datasheet.
+      </p>
+      <a
+        href="/contact/"
+        class="mt-6 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        Request the datasheet
+      </a>
+      <p class="mt-4 text-sm text-gray-500">
+        Tell us your pack configuration — series, voltage, current and inverter protocol — and we
+        will confirm whether the model fits before you order a sample.
+      </p>
+    </div>
+
+    <p class="mt-10 text-sm">
+      <a href="/products/" class="text-sky-700 hover:underline">&larr; All products</a>
+    </p>
+  </section>
+</Base>

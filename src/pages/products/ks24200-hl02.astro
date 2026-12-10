@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const stats = [
+  { value: '4S', label: 'LiFePO4' },
+  { value: '100 A', label: 'continuous' },
+  { value: '14.6 V', label: 'standard charge' },
+  { value: '−20…70 °C', label: 'operating' },
+] as const;
+
+const features = [
+  {
+    title: 'Voltage protection',
+    text: 'Over-voltage and under-voltage protection.',
+  },
+  {
+    title: 'Current and short circuit',
+    text: 'Overcurrent and short-circuit protection.',
+  },
+  {
+    title: 'Temperature',
+    text: 'High and low temperature protection; operating −20…70 °C, storage −40…85 °C.',
+  },
+  {
+    title: 'Same-port design',
+    text: 'One port for charge and discharge: B− to the pack, C− to the inverter.',
+  },
+  {
+    title: 'Parallel packs',
+    text: 'Up to 4S4P; keep pack ΔV below 1 V before paralleling.',
+  },
+  {
+    title: 'No data link',
+    text: 'No communication interface — for packs that need protection only.',
+  },
+] as const;
+
+const specs = [
+  ['Chemistry', 'LiFePO4 (LFP; Li-ion and polymer also selectable)'],
+  ['Configuration', '4S'],
+  ['Charge voltage', '14.6 V'],
+  ['Discharge cutoff', '9.2 V'],
+  ['Continuous charge current', '100 A'],
+  ['Continuous discharge current', '100 A'],
+  ['Pack capacity', '100 Ah'],
+  ['Communication', 'None'],
+  ['Parallel operation', 'Up to 4S4P, pack ΔV < 1 V'],
+  ['Operating temperature', '−20…70 °C'],
+  ['Storage temperature', '−40…85 °C'],
+  ['Dimensions', '200 × 85 × 15 mm (main board)'],
+  ['MOQ', '100 pcs'],
+  ['Lead time', '15 days'],
+] as const;
+---
+
+<Base
+  title="KS24200-HL02 | Energy Storage Science"
+  description="KS24200-HL02 4S LiFePO4 battery management system — 100 A continuous, same-port charge/discharge, up to 4S4P parallel, 200 × 85 × 15 mm."
+>
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
+    <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">
+      4S LiFePO4 BMS
+    </p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">
+      Protection for 12 V packs, 100 A continuous.
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-600">
+      Same-port charge and discharge, up to 4S4P parallel, on a 200 × 85 × 15 mm board. No
+      communication interface — a protection board for 4S packs.
+    </p>
+    <p class="mt-4 text-sm text-gray-500">Model KS24200-HL02 · 4S · 100 A</p>
+
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="rounded-lg border border-gray-200 p-6 text-center">
+            <dt class="text-xs uppercase tracking-wide text-gray-500">{stat.label}</dt>
+            <dd class="mt-1 text-2xl font-semibold">{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h2 class="mt-14 text-2xl font-semibold">Protection and functions</h2>
+    <p class="mt-2 text-gray-600">What the board does inside a 4S pack.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => (
+          <div class="rounded-lg border border-gray-200 p-6">
+            <h3 class="font-semibold">{feature.title}</h3>
+            <p class="mt-2 text-sm text-gray-600">{feature.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold">Specifications</h2>
+    <p class="mt-2 text-gray-600">Values as stated in the current datasheet.</p>
+    <dl class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200">
+      {
+        specs.map(([term, detail]) => (
+          <div class="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-2 sm:gap-4">
+            <dt class="text-sm text-gray-500">{term}</dt>
+            <dd class="text-sm font-medium">{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-14 rounded-lg bg-gray-50 p-8">
+      <h2 class="text-2xl font-semibold">Ordering</h2>
+      <p class="mt-2 text-gray-600">
+        MOQ 100 pcs · Lead time 15 days. Samples: 1 unit max, charged, freight at buyer's cost;
+        sample fee deductible from the first bulk order.
+      </p>
+      <p class="mt-4 text-gray-600">
+        Wiring diagram, protection thresholds and parallel conditions are in the datasheet.
+      </p>
+      <a
+        href="/contact/"
+        class="mt-6 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        Request the datasheet
+      </a>
+      <p class="mt-4 text-sm text-gray-500">
+        Tell us your pack configuration — series, capacity and load profile — and we will confirm
+        whether the model fits before you order a sample.
+      </p>
+    </div>
+
+    <p class="mt-10 text-sm">
+      <a href="/products/" class="text-sky-700 hover:underline">&larr; All products</a>
+    </p>
+  </section>
+</Base>

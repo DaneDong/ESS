@@ -1,23 +1,84 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
+
+// Real models from the verified landing-page copy (物料/落地页), sourced from the datasheets.
+const products = [
+  {
+    name: 'BA435-N',
+    summary:
+      '15S LiFePO4 BMS for 48 V packs — 100 A continuous charge/discharge, RS485 + RS232 (Modbus-RTU).',
+    href: '/products/ba435-n/',
+  },
+  {
+    name: 'KS24200-HL02',
+    summary:
+      '4S LiFePO4 BMS for 12 V packs — 100 A continuous, same-port charge/discharge, up to 4S4P parallel.',
+    href: '/products/ks24200-hl02/',
+  },
+] as const;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Astro starter site with Tailwind CSS. Content is being prepared." />
-		<title>Home</title>
-	</head>
-	<body class="min-h-screen bg-white text-gray-900">
-		<main class="mx-auto max-w-3xl px-6 py-24">
-			<h1 class="text-4xl font-bold tracking-tight">Hello Astro</h1>
-			<p class="mt-4 text-lg text-gray-600">
-				Starter template with Tailwind CSS and sitemap integration.
-			</p>
-		</main>
-	</body>
-</html>
+<Base
+  title="Home | Energy Storage Science"
+  description="Telecom backup, home storage, e-mobility, AGV, drones and lead-acid replacement. Tell us your application and we'll recommend the right model."
+>
+  <!-- Hero -->
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
+      Standard BMS for Lithium Battery Packs, From Backup Power to Robotics
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-600">
+      Telecom backup, home storage, e-mobility, AGV, drones and lead-acid replacement. Tell us your
+      application and we'll recommend the right model.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/contact/"
+        class="rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        Request a BMS Quote
+      </a>
+      <a
+        href="/products/"
+        class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:border-gray-400"
+      >
+        See products
+      </a>
+    </div>
+  </section>
+
+  <!-- Core products -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <h2 class="text-2xl font-semibold">Core products</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        products.map((product) => (
+          <article class="rounded-lg border border-gray-200 p-6">
+            <h3 class="text-lg font-semibold">{product.name}</h3>
+            <p class="mt-2 text-sm text-gray-600">{product.summary}</p>
+            <a href={product.href} class="mt-4 inline-block text-sm font-medium text-sky-700 hover:underline">
+              View details
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Inquiry call to action -->
+  <section class="bg-gray-50">
+    <div class="mx-auto max-w-5xl px-4 py-16 text-center">
+      <h2 class="text-2xl font-semibold">Talk to us</h2>
+      <p class="mx-auto mt-3 max-w-xl text-gray-600">
+        Share your application, cell type, voltage and current. We'll reply within 24 hours with a
+        recommended model and pricing.
+      </p>
+      <a
+        href="/contact/"
+        class="mt-6 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        Request a BMS Quote
+      </a>
+    </div>
+  </section>
+</Base>

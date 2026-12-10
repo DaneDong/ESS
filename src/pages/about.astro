@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Content translated from 公司/01_市场/公司资料/企业介绍.md (company intro, real facts only).
+// TODO: add verified facts only — factory/team size, export markets, certifications — when confirmed.
+const coreProducts: { name: string; summary: string; href?: string }[] = [
+  {
+    name: 'Power Router',
+    summary:
+      'For distributed energy and microgrids: flexible multi-source connection, bidirectional conversion and intelligent dispatch across PV, storage, loads and the grid.',
+  },
+  {
+    name: 'C&I ESS',
+    summary:
+      'For factories, parks and commercial buildings: peak shaving, demand management, demand response and backup power.',
+  },
+  {
+    name: 'Home ESS',
+    summary:
+      'For home PV and backup needs: safe, easy-to-expand storage supporting self-consumption and off-grid backup.',
+  },
+  {
+    name: 'BMS',
+    summary:
+      'Real-time monitoring of cell voltage, current, temperature and state of charge, with balancing, fault protection and safety warnings.',
+    href: '/products/',
+  },
+];
+---
+
+<Base
+  title="About | Energy Storage Science"
+  description="Shanghai Energy Storage Science Technology Co., Ltd. — energy storage and integrated energy systems: power routers, C&I and home ESS, and battery management systems."
+>
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
+    <h1 class="text-4xl font-bold tracking-tight">About us</h1>
+
+    <div class="mt-8 space-y-6 text-gray-700">
+      <p>
+        Shanghai Energy Storage Science Technology Co., Ltd. was founded in 2024 and is
+        headquartered at the G60 Sci-Tech Innovation Corridor in Shanghai. The company focuses on
+        new energy storage and integrated energy systems, serving commercial, industrial,
+        residential and distributed energy scenarios with safe, efficient, intelligent and
+        reliable storage products and complete solutions.
+      </p>
+      <p>
+        Leveraging the innovation resources of Shanghai&rsquo;s G60 corridor and the complete
+        new-energy industrial chain of the Yangtze River Delta, the company builds core capabilities
+        in power conversion, energy storage system integration and battery safety management. Its
+        product system spans &ldquo;equipment &ndash; system &ndash; application&rdquo;, offering
+        options from core components to complete storage systems.
+      </p>
+    </div>
+
+    <dl class="mt-10 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-lg border border-gray-200 p-6">
+        <dt class="text-sm text-gray-500">Founded</dt>
+        <dd class="mt-1 text-2xl font-semibold">2024</dd>
+      </div>
+      <div class="rounded-lg border border-gray-200 p-6">
+        <dt class="text-sm text-gray-500">Headquarters</dt>
+        <dd class="mt-1 text-2xl font-semibold">Shanghai, G60 Sci-Tech Innovation Corridor</dd>
+      </div>
+    </dl>
+
+    <h2 class="mt-14 text-2xl font-semibold">Core products</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        coreProducts.map((product) => (
+          <article class="rounded-lg border border-gray-200 p-6">
+            <h3 class="text-lg font-semibold">{product.name}</h3>
+            <p class="mt-2 text-sm text-gray-600">
+              {product.summary}
+              {product.href && (
+                <>
+                  {' '}
+                  <a href={product.href} class="font-medium text-sky-700 hover:underline">
+                    View products
+                  </a>
+                </>
+              )}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold">Our vision</h2>
+    <p class="mt-4 max-w-3xl text-gray-700">
+      Driven by technology and centered on customer value, the company continues to deepen the
+      storage and integrated energy field. Backed by Shanghai&rsquo;s innovation resources and a
+      global outlook, it aims to deliver competitive energy storage solutions worldwide and promote
+      the efficient storage and wide application of clean energy.
+    </p>
+  </section>
+</Base>

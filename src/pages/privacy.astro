@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Drafted from 企业介绍 and the real form fields on /contact/.
+// TODO: have counsel review before publishing; confirm the effective date below.
+const effectiveMonth = 'December 2026';
+---
+
+<Base
+  title="Privacy Policy | Energy Storage Science"
+  description="Privacy policy of Energy Storage Science: what information we collect, how we use it and how to contact us."
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:py-24">
+    <h1 class="text-4xl font-bold tracking-tight">Privacy Policy</h1>
+    <p class="mt-4 text-sm text-gray-500">Last updated: {effectiveMonth}</p>
+
+    <div class="mt-8 space-y-8 text-gray-700">
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">1. Information we collect</h2>
+        <p class="mt-2">
+          When you contact us through the inquiry form or by email, we receive the details you
+          provide: your name, email address, company and the message you send. Your inquiry may
+          also include technical information you choose to share, such as application, cell type,
+          voltage and current. We do not ask for payment details.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">2. How we use your information</h2>
+        <p class="mt-2">
+          We use your information to answer your inquiry, recommend a suitable model, prepare a
+          quotation, deliver the datasheet you request and fulfil any order you place. We do not
+          sell or rent your personal information to third parties.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">3. Analytics and cookies</h2>
+        <p class="mt-2">
+          <!-- TODO: update this section when GA4 is enabled, and add the consent banner if required. -->
+          We may use website analytics to understand which pages visitors use and improve this
+          site. If analytics that set cookies are enabled, we will describe them here.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">4. Storage and retention</h2>
+        <p class="mt-2">
+          We keep your information only as long as needed to answer your inquiry, fulfil your order
+          and meet any legal obligations. After that we delete or anonymise it.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">5. Sharing</h2>
+        <p class="mt-2">
+          We share your information only with service providers we use to operate this website and
+          deliver products — for example hosting and email delivery — and only to the extent
+          necessary for those tasks.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">6. Your rights</h2>
+        <p class="mt-2">
+          You may ask us to access, correct or delete the personal information we hold about you, or
+          to object to its processing. Email us and we will respond in due course.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-gray-900">7. Contact</h2>
+        <p class="mt-2">
+          For questions about this policy or your information, email
+          <a
+            href="mailto:service@energystoragescience.com"
+            class="font-medium text-sky-700 hover:underline"
+          >
+            service@energystoragescience.com
+          </a>
+          . This policy applies to the website operated by Shanghai Energy Storage Science Technology
+          Co., Ltd.
+        </p>
+      </section>
+    </div>
+  </section>
+</Base>

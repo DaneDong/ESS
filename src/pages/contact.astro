@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Cloudflare Turnstile public site key (frontend-only, safe to expose).
+// Set PUBLIC_TURNSTILE_SITE_KEY in Cloudflare Pages env. When unset the widget is skipped,
+// and the backend only enforces the captcha if TURNSTILE_SECRET_KEY is configured.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<Base
+  title="Contact | Energy Storage Science"
+  description="Contact Energy Storage Science — send an inquiry and we'll reply within 24 hours with a recommended model and pricing."
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:py-24">
+    <h1 class="text-4xl font-bold tracking-tight">Contact us</h1>
+    <p class="mt-4 text-gray-600">
+      Tell us your application, cell type, voltage and current. We'll reply within 24 hours with a
+      recommended model and pricing.
+    </p>
+
+    <form data-contact-form class="mt-10 space-y-5">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block text-sm font-medium">
+          Name
+          <input
+            type="text"
+            name="name"
+            required
+            autocomplete="name"
+            class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+          />
+        </label>
+        <label class="block text-sm font-medium">
+          Email
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+          />
+        </label>
+      </div>
+      <label class="block text-sm font-medium">
+        Company
+        <input
+          type="text"
+          name="company"
+          autocomplete="organization"
+          class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+        />
+      </label>
+      <label class="block text-sm font-medium">
+        Message
+        <textarea
+          name="message"
+          rows={6}
+          required
+          class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+        ></textarea>
+      </label>
+
+      {
+        turnstileSiteKey && (
+          <>
+            <script
+              is:inline
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+              async
+              defer
+            ></script>
+            <div class="mt-1" data-turnstile-widget data-sitekey={turnstileSiteKey}></div>
+          </>
+        )
+      }
+
+      <button
+        type="submit"
+        class="rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        Send inquiry
+      </button>
+      <p data-contact-error hidden class="text-sm text-red-600">
+        Something went wrong. Please email us directly at
+        <a href="mailto:service@energystoragescience.com" class="font-medium underline">
+          service@energystoragescience.com
+        </a>
+        or try again.
+      </p>
+      <p class="text-xs text-gray-500">
+        We use your details only to answer this enquiry.
+      </p>
+    </form>
+  </section>
+</Base>
+
+<script>
+  const w = window as any;
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const errorEl = document.querySelector<HTMLElement>('[data-contact-error]');
+  const submitBtn = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  // Initialise the Turnstile widget once the API script is ready.
+  function initTurnstile(): void {
+    const widget = document.querySelector<HTMLElement>('[data-turnstile-widget]');
+    if (widget && w.turnstile) {
+      w.turnstile.render(widget, {
+        sitekey: widget.dataset.sitekey,
+        callback: (token: string) => {
+          w.__turnstileToken = token;
+        },
+        'expired-callback': () => {
+          w.__turnstileToken = '';
+        },
+      });
+    } else if (widget) {
+      setTimeout(initTurnstile, 200);
+    }
+  }
+  initTurnstile();
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (errorEl) errorEl.hidden = true;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.turnstileToken = w.__turnstileToken || '';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (res.ok && result.ok) {
+        window.location.href = '/thanks/';
+        return;
+      }
+      throw new Error(result.error || 'request_failed');
+    } catch {
+      if (errorEl) errorEl.hidden = false;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+</script>
