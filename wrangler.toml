@@ -1,0 +1,6 @@
+# Local workflow only: `npx wrangler pages dev dist` to test the contact function
+# against the built site. The Cloudflare Pages Git integration reads build settings
+# from the dashboard, so this file is not required for deployment.
+name = "ess"
+compatibility_date = "2026-12-11"
+pages_build_output_dir = "dist"
