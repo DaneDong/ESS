@@ -62,6 +62,19 @@ Copy `.env.example` and fill in the real values in the dashboard. Required:
 `PUBLIC_TURNSTILE_SITE_KEY`. Secrets are only ever read from `env`; no real
 values are committed.
 
+Set them either in the dashboard (Settings → Environment variables → Add) or,
+non-interactively, with the Wrangler CLI (recommended for automation):
+
+```bash
+# one JSON file of { "KEY": "value" }, then:
+npx wrangler pages secret bulk secrets.json --project-name ess
+npx wrangler pages secret list --project-name ess
+```
+
+> Note: setting `deployment_configs.*.env_vars` via the Pages REST API is **not
+> reliable** for git-connected projects — a deployment can reset those values.
+> The dashboard or `wrangler pages secret` is the supported path.
+
 ### Resend: verify the sending domain
 
 1. In Resend → Domains, add `energystoragescience.com`.
