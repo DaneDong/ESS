@@ -19,6 +19,8 @@ const json = (data, status = 200) =>
 const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || ''));
 
 export async function onRequestPost({ request, env }) {
+  const envVars = env ?? {};
+
   let body;
   try {
     body = await request.json();
@@ -39,10 +41,10 @@ export async function onRequestPost({ request, env }) {
   }
 
   // Turnstile is only enforced when the secret key is configured.
-  if (env.TURNSTILE_SECRET_KEY) {
+  if (envVars.TURNSTILE_SECRET_KEY) {
     const ip = request.headers.get('CF-Connecting-IP') || undefined;
     const form = new FormData();
-    form.set('secret', env.TURNSTILE_SECRET_KEY);
+    form.set('secret', envVars.TURNSTILE_SECRET_KEY);
     form.set('response', String(body.turnstileToken || ''));
     if (ip) form.set('remoteip', ip);
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -55,14 +57,14 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  const apiKey = env.RESEND_API_KEY;
+  const apiKey = envVars.RESEND_API_KEY;
   if (!apiKey) {
     console.error('RESEND_API_KEY not configured');
     return json({ ok: false, error: 'server_misconfigured' }, 500);
   }
 
-  const from = env.CONTACT_FROM || 'Energy Storage Science <noreply@energystoragescience.com>';
-  const to = env.CONTACT_TO || 'service@energystoragescience.com';
+  const from = envVars.CONTACT_FROM || 'Energy Storage Science <noreply@energystoragescience.com>';
+  const to = envVars.CONTACT_TO || 'service@energystoragescience.com';
 
   let res;
   try {
