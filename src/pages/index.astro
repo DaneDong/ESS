@@ -1,83 +1,146 @@
 ---
 import Base from '../layouts/Base.astro';
+import {
+  hero,
+  architecture,
+  flow,
+  applications,
+  process,
+  finalCta,
+  labels,
+  relationLabel,
+} from '../content/home';
 
-// Real models from the verified landing-page copy (物料/落地页), sourced from the datasheets.
-const products = [
-  {
-    name: 'BA435-N',
-    summary:
-      '15S LiFePO4 BMS for 48 V packs — 100 A continuous charge/discharge, RS485 + RS232 (Modbus-RTU).',
-    href: '/products/ba435-n/',
-  },
-  {
-    name: 'KS24200-HL02',
-    summary:
-      '4S LiFePO4 BMS for 12 V packs — 100 A continuous, same-port charge/discharge, up to 4S4P parallel.',
-    href: '/products/ks24200-hl02/',
-  },
-] as const;
+const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
 ---
 
-<Base
-  title="Home | Energy Storage Science"
-  description="Telecom backup, home storage, e-mobility, AGV, drones and lead-acid replacement. Tell us your application and we'll recommend the right model."
->
+<Base title="Home | Energy Storage Science" description={hero.heroSubtitle}>
   <!-- Hero -->
   <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
-      Standard BMS for Lithium Battery Packs, From Backup Power to Robotics
-    </h1>
-    <p class="mt-4 max-w-2xl text-lg text-gray-600">
-      Telecom backup, home storage, e-mobility, AGV, drones and lead-acid replacement. Tell us your
-      application and we'll recommend the right model.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{hero.heroTitle}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-600">{hero.heroSubtitle}</p>
+    <div class="mt-8">
       <a
         href="/contact/"
         class="rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
       >
-        Request a BMS Quote
-      </a>
-      <a
-        href="/products/"
-        class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:border-gray-400"
-      >
-        See products
+        {hero.ctaButton}
       </a>
     </div>
   </section>
 
-  <!-- Core products -->
+  <!-- Architecture -->
   <section class="mx-auto max-w-5xl px-4 pb-16">
-    <h2 class="text-2xl font-semibold">Core products</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <h2 class="text-2xl font-semibold">System Architecture</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
-        products.map((product) => (
-          <article class="rounded-lg border border-gray-200 p-6">
-            <h3 class="text-lg font-semibold">{product.name}</h3>
-            <p class="mt-2 text-sm text-gray-600">{product.summary}</p>
-            <a href={product.href} class="mt-4 inline-block text-sm font-medium text-sky-700 hover:underline">
-              View details
-            </a>
-          </article>
+        architecture.map((layer) => (
+          <a
+            href={layer.link}
+            class="block rounded-lg border border-gray-200 p-6 hover:border-gray-300"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700">
+              {layer.shortName}
+            </span>
+            <h3 class="mt-2 text-lg font-semibold">{layer.name}</h3>
+            <p class="mt-2 text-sm text-gray-600">{layer.summary}</p>
+            <p
+              class:list={[
+                'mt-4 text-xs',
+                layer.relation === 'TODO' ? 'text-gray-400' : 'text-sky-700',
+              ]}
+            >
+              {relationLabel(layer.relation)}
+            </p>
+          </a>
         ))
       }
     </div>
   </section>
 
-  <!-- Inquiry call to action -->
+  <!-- Flow: BMS -> PCS -> EMS -> Microgrid -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <p class="max-w-2xl text-gray-600">{flow}</p>
+    <ol class="mt-6 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+      {
+        architecture.map((layer, index) => (
+          <>
+            {index > 0 && (
+              <>
+                <span class="self-center text-2xl text-gray-400 sm:hidden" aria-hidden="true"
+                  >↓</span
+                >
+                <span class="hidden self-center text-2xl text-gray-400 sm:inline" aria-hidden="true"
+                  >→</span
+                >
+              </>
+            )}
+            <li
+              class="flex flex-1 flex-col items-center rounded-lg border border-gray-200 px-4 py-6 text-center"
+            >
+              <span class="text-xs font-semibold uppercase tracking-wide text-sky-700">
+                {layer.shortName}
+              </span>
+              <span class="mt-1 text-sm font-medium">{layer.name}</span>
+            </li>
+          </>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Applications -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <h2 class="text-2xl font-semibold">Applications</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        applications.map((app) => (
+          <a
+            href={app.link}
+            class="block rounded-lg border border-gray-200 p-6 hover:border-gray-300"
+          >
+            <h3 class="text-lg font-semibold">{app.title}</h3>
+            <p class="mt-2 text-sm text-gray-600">{app.summary}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <h2 class="text-2xl font-semibold">How We Work</h2>
+    {hasUnconfirmedSteps && (
+  <p class="mt-2 text-sm text-gray-400">{labels.processUnconfirmed}</p>
+)}
+    <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        process.map((step, index) => (
+          <li class="rounded-lg border border-gray-200 p-6">
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sky-600 text-sm font-semibold text-white"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+            <h3 class="mt-3 text-lg font-semibold">{step.title}</h3>
+            <p class="mt-2 text-sm text-gray-600">{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Final CTA -->
   <section class="bg-gray-50">
     <div class="mx-auto max-w-5xl px-4 py-16 text-center">
-      <h2 class="text-2xl font-semibold">Talk to us</h2>
-      <p class="mx-auto mt-3 max-w-xl text-gray-600">
-        Share your application, cell type, voltage and current. We'll reply within 24 hours with a
-        recommended model and pricing.
-      </p>
+      <h2 class="text-2xl font-semibold">{finalCta.title}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-gray-600">{hero.ctaDescription}</p>
       <a
         href="/contact/"
         class="mt-6 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
       >
-        Request a BMS Quote
+        {finalCta.button}
       </a>
     </div>
   </section>

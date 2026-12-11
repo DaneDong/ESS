@@ -12,6 +12,7 @@ const { title, description } = Astro.props;
 // TODO: replace the placeholder domain in astro.config.mjs with the real production domain.
 const site = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, site).toString();
+const ogImage = new URL('/logo.svg', site).toString();
 
 const year = new Date().getFullYear();
 
@@ -50,23 +51,40 @@ const salesEmail = 'service@energystoragescience.com';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
-    <!-- Open Graph placeholders — TODO: add an og:image and fill in the site name. -->
+    <!-- Open Graph — og:image uses the company logo (SVG). -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={brandName} />
-    <!-- <meta property="og:image" content="/og-image.png" /> TODO -->
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="241" />
+    <meta property="og:image:height" content="136" />
+    <meta property="og:image:alt" content={brandName} />
 
-    <!--
-      TODO: GA4 — paste the gtag.js loader snippet plus
-      gtag('config', 'G-XXXXXXXXXX') here, after the closing </head> tag.
-    -->
+    <!-- Google Tag Manager (GA4 container GTM-5N2S48V3) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5N2S48V3"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
   </head>
   <body class="flex min-h-screen flex-col bg-white text-gray-900">
     <header class="border-b border-gray-200 bg-white">
       <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <a href="/" class="text-lg font-bold tracking-tight">{brandName}</a>
+        <a href="/" class="flex items-center gap-2" aria-label={brandName}>
+          <img
+            src="/logo.svg"
+            alt={brandName}
+            width="241"
+            height="136"
+            class="h-10 w-auto"
+          />
+        </a>
         <nav class="flex flex-wrap items-center gap-4 text-sm">
           {
             navItems.map((item) => (

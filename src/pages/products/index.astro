@@ -1,21 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-
-// Real models from the verified landing-page copy (物料/落地页), sourced from the datasheets.
-const products = [
-  {
-    name: 'BA435-N',
-    summary:
-      '15S LiFePO4 BMS. 100 A continuous charge and discharge across a 36–60 V pack, with RS485 + RS232 and Modbus-RTU.',
-    href: '/products/ba435-n/',
-  },
-  {
-    name: 'KS24200-HL02',
-    summary:
-      '4S LiFePO4 BMS. Same-port charge and discharge, up to 4S4P parallel. No communication interface — a protection board for 4S packs.',
-    href: '/products/ks24200-hl02/',
-  },
-] as const;
+import { bmsModels } from '../../content/products';
 ---
 
 <Base
@@ -31,11 +16,11 @@ const products = [
 
     <div class="mt-10 grid gap-4 sm:grid-cols-2">
       {
-        products.map((product) => (
+        bmsModels.map((product) => (
           <article class="rounded-lg border border-gray-200 p-6">
             <h2 class="text-lg font-semibold">{product.name}</h2>
             <p class="mt-2 text-sm text-gray-600">{product.summary}</p>
-            <a href={product.href} class="mt-4 inline-block text-sm font-medium text-sky-700 hover:underline">
+            <a href={product.link} class="mt-4 inline-block text-sm font-medium text-sky-700 hover:underline">
               View details
             </a>
           </article>

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { bmsModels } from '../../content/products';
+---
+
+<Base
+  title="BMS | Energy Storage Science"
+  description="Battery management systems for lithium battery packs. Request the datasheet for full specifications, protocol tables and protection thresholds."
+>
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
+    <h1 class="text-4xl font-bold tracking-tight">Battery Management System (BMS)</h1>
+    <p class="mt-4 max-w-2xl text-gray-600">
+      Lithium battery management systems for lithium battery packs. Request the datasheet for full
+      specifications, protocol tables and protection thresholds.
+    </p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {
+        bmsModels.map((model) => (
+          <article class="rounded-lg border border-gray-200 p-6">
+            <h2 class="text-lg font-semibold">{model.name}</h2>
+            <p class="mt-2 text-sm text-gray-600">{model.summary}</p>
+            <a
+              href={model.link}
+              class="mt-4 inline-block text-sm font-medium text-sky-700 hover:underline"
+            >
+              View details
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10">
+      <a
+        href="/contact/"
+        class="inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        Request a datasheet
+      </a>
+    </div>
+  </section>
+</Base>
