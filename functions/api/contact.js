@@ -64,20 +64,26 @@ export async function onRequestPost({ request, env }) {
   const from = env.CONTACT_FROM || 'Energy Storage Science <noreply@energystoragescience.com>';
   const to = env.CONTACT_TO || 'service@energystoragescience.com';
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: email,
-      subject: `[BMS inquiry] ${name}${company ? ` (${company})` : ''}`,
-      text: `Name: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\n\n${message}`,
-    }),
-  });
+  let res;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: email,
+        subject: `[BMS inquiry] ${name}${company ? ` (${company})` : ''}`,
+        text: `Name: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\n\n${message}`,
+      }),
+    });
+  } catch (error) {
+    console.error('Resend request failed:', error?.message || error);
+    return json({ ok: false, error: 'send_failed' }, 502);
+  }
 
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
