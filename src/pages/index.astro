@@ -2,118 +2,110 @@
 import Base from '../layouts/Base.astro';
 import {
   hero,
-  architecture,
-  flow,
-  applications,
+  scenarios,
+  moreScenarios,
+  productRange,
+  selection,
+  supportingSystems,
+  processHeading,
   process,
+  trust,
   finalCta,
   labels,
-  relationLabel,
 } from '../content/home';
 
 const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
 ---
 
 <Base title="Home | Energy Storage Science" description={hero.heroSubtitle}>
-  <!-- Hero -->
+  <!-- 1. Hero -->
   <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{hero.heroTitle}</h1>
+    <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{hero.heroTitle}</h1>
     <p class="mt-4 max-w-2xl text-lg text-gray-600">{hero.heroSubtitle}</p>
-    <div class="mt-8">
+    <div class="mt-8 flex flex-wrap gap-3">
       <a
-        href="/contact/"
+        href={hero.primaryCta.link}
         class="rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
       >
-        {hero.ctaButton}
+        {hero.primaryCta.label}
+      </a>
+      <a
+        href={hero.secondaryCta.link}
+        class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:border-gray-400"
+      >
+        {hero.secondaryCta.label}
       </a>
     </div>
   </section>
 
-  <!-- Architecture -->
+  <!-- 2. Find BMS by Application -->
   <section class="mx-auto max-w-5xl px-4 pb-16">
-    <h2 class="text-2xl font-semibold">System Architecture</h2>
+    <h2 class="text-2xl font-semibold">{scenarios.heading}</h2>
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
-        architecture.map((layer) => (
+        scenarios.items.map((scenario) => (
           <a
-            href={layer.link}
+            href={scenario.link}
             class="block rounded-lg border border-gray-200 p-6 hover:border-gray-300"
           >
-            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700">
-              {layer.shortName}
-            </span>
-            <h3 class="mt-2 text-lg font-semibold">{layer.name}</h3>
-            <p class="mt-2 text-sm text-gray-600">{layer.summary}</p>
-            <p
-              class:list={[
-                'mt-4 text-xs',
-                layer.relation === 'TODO' ? 'text-gray-400' : 'text-sky-700',
-              ]}
-            >
-              {relationLabel(layer.relation)}
-            </p>
+            <h3 class="text-lg font-semibold">{scenario.title}</h3>
+            <p class="mt-2 text-sm text-gray-600">{scenario.need}</p>
           </a>
         ))
       }
     </div>
-  </section>
-
-  <!-- Flow: BMS -> PCS -> EMS -> Microgrid -->
-  <section class="mx-auto max-w-5xl px-4 pb-16">
-    <p class="max-w-2xl text-gray-600">{flow}</p>
-    <ol class="mt-6 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-      {
-        architecture.map((layer, index) => (
-          <>
-            {index > 0 && (
-              <>
-                <span class="self-center text-2xl text-gray-400 sm:hidden" aria-hidden="true"
-                  >↓</span
-                >
-                <span class="hidden self-center text-2xl text-gray-400 sm:inline" aria-hidden="true"
-                  >→</span
-                >
-              </>
-            )}
-            <li
-              class="flex flex-1 flex-col items-center rounded-lg border border-gray-200 px-4 py-6 text-center"
-            >
-              <span class="text-xs font-semibold uppercase tracking-wide text-sky-700">
-                {layer.shortName}
-              </span>
-              <span class="mt-1 text-sm font-medium">{layer.name}</span>
-            </li>
-          </>
-        ))
-      }
-    </ol>
-  </section>
-
-  <!-- Applications -->
-  <section class="mx-auto max-w-5xl px-4 pb-16">
-    <h2 class="text-2xl font-semibold">Applications</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        applications.map((app) => (
-          <a
-            href={app.link}
-            class="block rounded-lg border border-gray-200 p-6 hover:border-gray-300"
-          >
-            <h3 class="text-lg font-semibold">{app.title}</h3>
-            <p class="mt-2 text-sm text-gray-600">{app.summary}</p>
+    <p class="mt-6 text-sm text-gray-600">
+      {moreScenarios.text}{' '}
+      {moreScenarios.items.map((item, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true"> · </span>}
+          <a href={item.link} class="font-medium text-sky-700 hover:underline">
+            {item.label}
           </a>
-        ))
-      }
-    </div>
+        </>
+      ))}
+    </p>
   </section>
 
-  <!-- Process -->
+  <!-- 3. Standard BMS Range -->
   <section class="mx-auto max-w-5xl px-4 pb-16">
-    <h2 class="text-2xl font-semibold">How We Work</h2>
+    <h2 class="text-2xl font-semibold">{productRange.heading}</h2>
+    <p class="mt-3 text-gray-600">{productRange.body}</p>
+  </section>
+
+  <!-- 4. How to Choose Your BMS -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <h2 class="text-2xl font-semibold">{selection.heading}</h2>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+      {selection.items.map((item) => (
+        <li class="flex items-start gap-2 text-gray-700">
+          <span class="mt-1 inline-block h-2 w-2 shrink-0 rounded-full bg-sky-600" aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-gray-600">{selection.note}</p>
+    <a
+      href={selection.cta.link}
+      class="mt-6 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+    >
+      {selection.cta.label}
+    </a>
+  </section>
+
+  <!-- 5. Complete Systems (supporting, lower visual weight) -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <h2 class="text-lg font-semibold text-gray-500">{supportingSystems.heading}</h2>
+    <p class="mt-2 max-w-2xl text-sm text-gray-500">{supportingSystems.body}</p>
+  </section>
+
+  <!-- 6. How We Work -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <h2 class="text-2xl font-semibold">{processHeading}</h2>
     {hasUnconfirmedSteps && (
-  <p class="mt-2 text-sm text-gray-400">{labels.processUnconfirmed}</p>
-)}
-    <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <p class="mt-2 text-sm text-gray-400">{labels.processUnconfirmed}</p>
+    )}
+    <ol class="mt-6 grid gap-4 sm:grid-cols-3">
       {
         process.map((step, index) => (
           <li class="rounded-lg border border-gray-200 p-6">
@@ -131,16 +123,29 @@ const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
     </ol>
   </section>
 
-  <!-- Final CTA -->
+  <!-- 7. Trust (placeholder) -->
+  <section class="mx-auto max-w-5xl px-4 pb-16">
+    <div class="grid gap-4 sm:grid-cols-3">
+      {
+        trust.map((item) => (
+          <div class="rounded-lg border border-dashed border-gray-300 p-6 text-sm text-gray-400">
+            {item.label}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 8. Final CTA -->
   <section class="bg-gray-50">
     <div class="mx-auto max-w-5xl px-4 py-16 text-center">
-      <h2 class="text-2xl font-semibold">{finalCta.title}</h2>
-      <p class="mx-auto mt-3 max-w-xl text-gray-600">{hero.ctaDescription}</p>
+      <h2 class="text-2xl font-semibold">{finalCta.heading}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-gray-600">{finalCta.note}</p>
       <a
-        href="/contact/"
+        href={finalCta.button.link}
         class="mt-6 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
       >
-        {finalCta.button}
+        {finalCta.button.label}
       </a>
     </div>
   </section>

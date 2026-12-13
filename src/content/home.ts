@@ -1,32 +1,55 @@
+// 以下文案为初稿，发布前需由负责人确认所有声明的真实性
+//
 // All homepage copy lives here. Pages only render it; nothing is hard-coded in the template.
+//
+// Positioning: standard BMS is the main line. Buyers look for a BMS by application
+// scenario. PCS, EMS and microgrid are supporting capabilities shown with lower weight.
 //
 // Writing rules enforced here:
 // - English, professional B2B tone.
 // - No fabricated numbers, no certification names, no specific product parameters.
-// - No claims such as "we manufacture" / "in-house" / "our own" while relation is "TODO".
+// - PCS / EMS / microgrid are never described with "in-house", "own", "manufacture"
+//   or "integrated delivery".
 // - Anything that cannot be written without inventing facts uses "[TODO: what is needed]".
 
-export type Relation = 'in-house' | 'partner' | 'integration' | 'TODO';
+export interface Cta {
+  label: string;
+  link: string;
+}
 
 export interface Hero {
   heroTitle: string;
   heroSubtitle: string;
-  ctaButton: string;
-  ctaDescription: string;
+  primaryCta: Cta;
+  secondaryCta: Cta;
 }
 
-export interface ArchitectureLayer {
-  name: string;
-  shortName: string;
-  summary: string;
-  relation: Relation;
-  link: string;
-}
-
-export interface Application {
+export interface Scenario {
   title: string;
-  summary: string;
+  need: string;
   link: string;
+}
+
+export interface MoreScenario {
+  label: string;
+  link: string;
+}
+
+export interface ProductRange {
+  heading: string;
+  body: string;
+}
+
+export interface Selection {
+  heading: string;
+  items: string[];
+  note: string;
+  cta: Cta;
+}
+
+export interface SupportingSystems {
+  heading: string;
+  body: string;
 }
 
 export interface ProcessStep {
@@ -35,144 +58,128 @@ export interface ProcessStep {
   confirmed: boolean;
 }
 
+export interface TrustItem {
+  label: string;
+}
+
 export interface FinalCta {
-  title: string;
-  button: string;
+  heading: string;
+  note: string;
+  button: Cta;
 }
 
 export const hero: Hero = {
-  heroTitle: 'Standard BMS for Lithium Battery Packs, From Backup Power to Robotics',
+  heroTitle: 'Standard BMS for Home Storage, Telecom Backup, C&I and E-Mobility',
   heroSubtitle:
-    'Telecom backup, home storage, e-mobility, AGV, drones and lead-acid replacement. Tell us your application and we will recommend the right model.',
-  ctaButton: 'Request a BMS Quote',
-  ctaDescription:
-    'Share your application, cell type, voltage and current. We will reply within 24 hours with a recommended model and pricing.',
+    'Tell us your battery chemistry, series count, voltage and current. We check the pack against your inverter, load and application environment, then recommend a model and price it.',
+  primaryCta: { label: 'Find the Right BMS', link: '/contact/' },
+  secondaryCta: { label: 'Talk to an Engineer', link: '/contact/' },
 };
 
-export const architecture: ArchitectureLayer[] = [
-  {
-    name: 'Battery Management System (BMS)',
-    shortName: 'BMS',
-    summary:
-      'Protects and manages lithium battery packs, balancing cells and monitoring their condition.',
-    // Confirmed 2026-12-11: the BMS is supplied by us.
-    relation: 'in-house',
-    link: '/products/bms/',
-  },
-  {
-    name: 'Power Conversion System (PCS)',
-    shortName: 'PCS',
-    summary:
-      'Converts the battery output to the voltage your inverter, load or grid connection requires.',
-    // Confirmed 2026-12-11: the PCS is supplied by a partner.
-    relation: 'partner',
-    link: '/solutions/pcs/',
-  },
-  {
-    name: 'Energy Management System (EMS)',
-    shortName: 'EMS',
-    summary: 'Controls when stored energy is charged, used or shared with the site.',
-    // Confirmed 2026-12-11: we have an EMS product.
-    relation: 'in-house',
-    link: '/solutions/ems/',
-  },
-  {
-    name: 'Microgrid',
-    shortName: 'Microgrid',
-    summary: 'Connects generation, storage and loads into a controlled energy setup on site.',
-    // Confirmed 2026-12-11: delivered as microgrid projects.
-    relation: 'integration',
-    link: '/solutions/microgrid/',
-  },
-];
+// Section title plus the four scenarios, in order.
+export const scenarios = {
+  heading: 'Find BMS by Application',
+  items: [
+    {
+      title: 'Residential energy storage',
+      need:
+        'A BMS that matches your inverter series count and keeps the pack safe indoors.',
+      link: '/applications/residential-storage/',
+    },
+    {
+      title: 'Telecom backup power',
+      need: 'Long service life, stable charging and remote monitoring for communication sites.',
+      link: '/applications/telecom-backup/',
+    },
+    {
+      title: 'Commercial & industrial storage',
+      need: 'Higher current handling and parallel capability for larger storage systems.',
+      link: '/applications/commercial-storage/',
+    },
+    {
+      title: 'E-Mobility',
+      need: 'High-rate discharge and compact protection boards for two- and three-wheeler packs.',
+      link: '/applications/light-ev/',
+    },
+  ],
+} as const;
 
-export const flow =
-  'Power moves through the layers: BMS protects the pack, PCS converts it, EMS schedules its use, and the microgrid ties sources and loads together.';
+// Scenarios that are offered but not given a card on the homepage.
+export const moreScenarios = {
+  text: 'Also supplied:',
+  items: [
+    { label: 'AGV & robotics', link: '/applications/agv-robotics/' },
+    { label: 'Drones', link: '/applications/drones/' },
+    {
+      label: 'Lead-acid to lithium upgrade',
+      link: '/applications/lead-to-lithium/',
+    },
+  ],
+} as const;
 
-export const applications: Application[] = [
-  {
-    title: 'Telecom backup power',
-    summary: 'Backup power for communication sites, keeping service running when the grid drops.',
-    link: '/applications/telecom-backup/',
-  },
-  {
-    title: 'Residential energy storage',
-    summary: 'Home energy storage for self-consumption and backup during outages.',
-    link: '/applications/residential-storage/',
-  },
-  {
-    title: 'Commercial & industrial storage',
-    summary: 'Storage for factories and commercial sites, supporting demand and cost control.',
-    link: '/applications/commercial-storage/',
-  },
-  {
-    title: 'Light electric vehicles',
-    summary: 'Battery systems for light electric vehicles and other low-speed mobility.',
-    link: '/applications/light-ev/',
-  },
-  {
-    title: 'AGV & robotics',
-    summary: 'Battery packs and management for AGVs, robotics and mobile equipment.',
-    link: '/applications/agv-robotics/',
-  },
-  {
-    title: 'Lead-acid to lithium upgrade',
-    summary: 'Upgrading existing lead-acid sites to lithium without changing your power setup.',
-    link: '/applications/lead-to-lithium/',
-  },
-];
+export const productRange: ProductRange = {
+  heading: 'Standard BMS Range',
+  body: 'Product range available on request',
+  // TODO: 型号资料齐全后，按场景展示型号卡片（串数、电压、持续电流、通信方式）
+};
+
+export const selection: Selection = {
+  heading: 'How to Choose Your BMS',
+  items: [
+    'Battery chemistry',
+    'Series count',
+    'Operating voltage',
+    'Continuous and peak current',
+    'Communication interface',
+    'Application environment',
+  ],
+  note: 'The more details you share, the more accurate our recommendation.',
+  cta: { label: 'Send Your Pack Details', link: '/contact/' },
+};
+
+// Supporting capabilities. Never described as manufactured or delivered in-house by us.
+export const supportingSystems: SupportingSystems = {
+  heading: 'Complete Systems',
+  body: 'For complete systems, we can also support PCS, EMS and microgrid solutions. Details on request.',
+};
+
+// Kept as data (not hard-coded in the template) so all copy stays in this file.
+export const processHeading = 'How We Work';
 
 export const process: ProcessStep[] = [
   {
     title: 'Share your requirements',
-    description: 'Tell us your application, pack configuration and expected use case.',
-    confirmed: true,
+    description:
+      'Tell us your application, battery chemistry, series count and expected current.',
+    confirmed: false,
   },
   {
-    title: 'Technical confirmation',
+    title: 'Technical confirmation and quotation',
     description:
-      'We check the model and pack configuration against your requirements before quoting.',
-    confirmed: true,
+      'We check the model against your pack and inverter, then send pricing and lead time.',
+    confirmed: false,
   },
   {
-    title: 'Quotation',
+    title: 'Samples and delivery',
     description:
-      'We send pricing, minimum order quantity and lead time for the confirmed configuration.',
-    confirmed: true,
-  },
-  {
-    title: 'Sampling and delivery',
-    description:
-      'Samples and bulk orders are arranged once the configuration is confirmed, with the terms stated in the quotation.',
-    confirmed: true,
+      'Samples and bulk orders are arranged after the configuration is confirmed.',
+    confirmed: false,
   },
 ];
 
+export const trust: TrustItem[] = [
+  { label: '[TODO: product image]' },
+  { label: '[TODO: specifications]' },
+  { label: '[TODO: certifications, only after supplier confirmation]' },
+];
+
 export const finalCta: FinalCta = {
-  title: 'Tell us your application and we will recommend the right model.',
-  button: hero.ctaButton,
+  heading: 'Ready to find the right BMS for your application?',
+  note: 'Share your application, cell type, voltage and current, and we will reply within 24 hours.',
+  button: { label: 'Request a BMS Quote', link: '/contact/' },
 };
 
-// Small UI labels rendered as tags. Kept here so no copy lives in the templates.
+// Small UI labels rendered by the template. Kept here so no copy lives in the markup.
 export const labels = {
-  relation: {
-    inhouse: 'In-house',
-    partner: 'Partner-supplied',
-    integration: 'Integrated delivery',
-    todo: 'Details to be confirmed',
-  },
   processUnconfirmed: 'To be confirmed',
 } as const;
-
-export const relationLabel = (relation: Relation): string => {
-  switch (relation) {
-    case 'in-house':
-      return labels.relation.inhouse;
-    case 'partner':
-      return labels.relation.partner;
-    case 'integration':
-      return labels.relation.integration;
-    case 'TODO':
-      return labels.relation.todo;
-  }
-};
