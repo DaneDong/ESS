@@ -9,12 +9,9 @@ import {
   supportingSystems,
   processHeading,
   process,
-  trust,
   finalCta,
-  labels,
 } from '../content/home';
-
-const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
+import { bmsModels } from '../content/products';
 ---
 
 <Base title="Home | Energy Storage Science" description={hero.heroSubtitle}>
@@ -36,6 +33,7 @@ const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
         {hero.secondaryCta.label}
       </a>
     </div>
+    <p class="mt-4 text-sm text-gray-500">{hero.note}</p>
   </section>
 
   <!-- 2. Find BMS by Application -->
@@ -70,7 +68,47 @@ const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
   <!-- 3. Standard BMS Range -->
   <section class="mx-auto max-w-5xl px-4 pb-16">
     <h2 class="text-2xl font-semibold">{productRange.heading}</h2>
-    <p class="mt-3 text-gray-600">{productRange.body}</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        bmsModels.map((model) => (
+          <article class="rounded-lg border border-gray-200 p-6">
+            <p class="text-xs font-semibold uppercase tracking-wide text-sky-700">
+              {model.scenario}
+            </p>
+            <h3 class="mt-1 text-lg font-semibold">{model.name}</h3>
+            {
+              model.image && (
+                <img src={model.image} alt={model.name} class="mt-4 h-32 w-full object-contain" />
+              )
+            }
+            <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              <div>
+                <dt class="text-gray-500">Series</dt>
+                <dd class="font-medium">{model.series}</dd>
+              </div>
+              <div>
+                <dt class="text-gray-500">Voltage</dt>
+                <dd class="font-medium">{model.voltage}</dd>
+              </div>
+              <div>
+                <dt class="text-gray-500">Continuous current</dt>
+                <dd class="font-medium">{model.current}</dd>
+              </div>
+              <div>
+                <dt class="text-gray-500">Communication</dt>
+                <dd class="font-medium">{model.communication}</dd>
+              </div>
+            </dl>
+            <a
+              href={model.link}
+              class="mt-4 inline-block text-sm font-medium text-sky-700 hover:underline"
+            >
+              View details
+            </a>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
   <!-- 4. How to Choose Your BMS -->
@@ -102,9 +140,6 @@ const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
   <!-- 6. How We Work -->
   <section class="mx-auto max-w-5xl px-4 pb-16">
     <h2 class="text-2xl font-semibold">{processHeading}</h2>
-    {hasUnconfirmedSteps && (
-      <p class="mt-2 text-sm text-gray-400">{labels.processUnconfirmed}</p>
-    )}
     <ol class="mt-6 grid gap-4 sm:grid-cols-3">
       {
         process.map((step, index) => (
@@ -123,20 +158,7 @@ const hasUnconfirmedSteps = process.some((step) => !step.confirmed);
     </ol>
   </section>
 
-  <!-- 7. Trust (placeholder) -->
-  <section class="mx-auto max-w-5xl px-4 pb-16">
-    <div class="grid gap-4 sm:grid-cols-3">
-      {
-        trust.map((item) => (
-          <div class="rounded-lg border border-dashed border-gray-300 p-6 text-sm text-gray-400">
-            {item.label}
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- 8. Final CTA -->
+  <!-- 7. Final CTA -->
   <section class="bg-gray-50">
     <div class="mx-auto max-w-5xl px-4 py-16 text-center">
       <h2 class="text-2xl font-semibold">{finalCta.heading}</h2>

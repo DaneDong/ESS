@@ -7,10 +7,10 @@
 //
 // Writing rules enforced here:
 // - English, professional B2B tone.
-// - No fabricated numbers, no certification names, no specific product parameters.
+// - No fabricated numbers, no certification names, no specific product parameters
+//   that are not sourced from the repo (src/pages/products/*.astro).
 // - PCS / EMS / microgrid are never described with "in-house", "own", "manufacture"
 //   or "integrated delivery".
-// - Anything that cannot be written without inventing facts uses "[TODO: what is needed]".
 
 export interface Cta {
   label: string;
@@ -22,6 +22,7 @@ export interface Hero {
   heroSubtitle: string;
   primaryCta: Cta;
   secondaryCta: Cta;
+  note: string;
 }
 
 export interface Scenario {
@@ -37,7 +38,6 @@ export interface MoreScenario {
 
 export interface ProductRange {
   heading: string;
-  body: string;
 }
 
 export interface Selection {
@@ -55,11 +55,6 @@ export interface SupportingSystems {
 export interface ProcessStep {
   title: string;
   description: string;
-  confirmed: boolean;
-}
-
-export interface TrustItem {
-  label: string;
 }
 
 export interface FinalCta {
@@ -74,6 +69,7 @@ export const hero: Hero = {
     'Tell us your battery chemistry, series count, voltage and current. We check the pack against your inverter, load and application environment, then recommend a model and price it.',
   primaryCta: { label: 'Find the Right BMS', link: '/contact/' },
   secondaryCta: { label: 'Talk to an Engineer', link: '/contact/' },
+  note: 'We reply within 24 hours.',
 };
 
 // Section title plus the four scenarios, in order.
@@ -88,7 +84,7 @@ export const scenarios = {
     },
     {
       title: 'Telecom backup power',
-      need: 'Long service life, stable charging and remote monitoring for communication sites.',
+      need: 'Stable charging and protection for communication sites.',
       link: '/applications/telecom-backup/',
     },
     {
@@ -117,10 +113,9 @@ export const moreScenarios = {
   ],
 } as const;
 
+// The product cards themselves come from src/content/products.ts (bmsModels).
 export const productRange: ProductRange = {
   heading: 'Standard BMS Range',
-  body: 'Product range available on request',
-  // TODO: 型号资料齐全后，按场景展示型号卡片（串数、电压、持续电流、通信方式）
 };
 
 export const selection: Selection = {
@@ -151,26 +146,17 @@ export const process: ProcessStep[] = [
     title: 'Share your requirements',
     description:
       'Tell us your application, battery chemistry, series count and expected current.',
-    confirmed: false,
   },
   {
     title: 'Technical confirmation and quotation',
     description:
       'We check the model against your pack and inverter, then send pricing and lead time.',
-    confirmed: false,
   },
   {
     title: 'Samples and delivery',
     description:
       'Samples and bulk orders are arranged after the configuration is confirmed.',
-    confirmed: false,
   },
-];
-
-export const trust: TrustItem[] = [
-  { label: '[TODO: product image]' },
-  { label: '[TODO: specifications]' },
-  { label: '[TODO: certifications, only after supplier confirmation]' },
 ];
 
 export const finalCta: FinalCta = {
@@ -178,8 +164,3 @@ export const finalCta: FinalCta = {
   note: 'Share your application, cell type, voltage and current, and we will reply within 24 hours.',
   button: { label: 'Request a BMS Quote', link: '/contact/' },
 };
-
-// Small UI labels rendered by the template. Kept here so no copy lives in the markup.
-export const labels = {
-  processUnconfirmed: 'To be confirmed',
-} as const;
