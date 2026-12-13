@@ -104,13 +104,30 @@ export const scenarios = {
 export const moreScenarios = {
   text: 'Also supplied:',
   items: [
-    { label: 'AGV & robotics', link: '/applications/agv-robotics/' },
-    { label: 'Drones', link: '/applications/drones/' },
+    {
+      label: 'AGV & robotics',
+      need: 'Battery packs and management for AGVs, robotics and mobile equipment.',
+      link: '/applications/agv-robotics/',
+    },
+    {
+      label: 'Drones',
+      need: 'Battery management for drone and aerial platform packs.',
+      link: '/applications/drones/',
+    },
     {
       label: 'Lead-acid to lithium upgrade',
+      need: 'Switching existing lead-acid sites to lithium without changing your setup.',
       link: '/applications/lead-to-lithium/',
     },
   ],
+} as const;
+
+// Copy for the applications index (/applications/).
+export const applicationsIndex = {
+  heading: 'Applications',
+  intro:
+    'Pick your application to see how we match a BMS to your pack. Each scenario lists the selection points we need from you.',
+  ctaText: 'Not sure which application fits? Send us your pack details.',
 } as const;
 
 // The product cards themselves come from src/content/products.ts (bmsModels).

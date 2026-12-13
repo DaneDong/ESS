@@ -1,13 +1,44 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { scenarios, moreScenarios, applicationsIndex, selection } from '../../content/home';
+
+// Cards reuse the homepage scenario copy so titles, needs and links stay consistent.
+const cards = [
+  ...scenarios.items.map((s) => ({ title: s.title, need: s.need, link: s.link })),
+  ...moreScenarios.items.map((s) => ({ title: s.label, need: s.need, link: s.link })),
+];
 ---
 
 <Base
   title="Applications | Energy Storage Science"
-  description="Applications. Details coming soon."
+  description={applicationsIndex.intro}
 >
   <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
-    <h1 class="text-4xl font-bold tracking-tight">Applications</h1>
-    <p class="mt-4 max-w-2xl text-gray-600">Details coming soon.</p>
+    <h1 class="text-4xl font-bold tracking-tight">{applicationsIndex.heading}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-600">{applicationsIndex.intro}</p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        cards.map((card) => (
+          <a
+            href={card.link}
+            class="block rounded-lg border border-gray-200 p-6 hover:border-gray-300"
+          >
+            <h2 class="text-lg font-semibold">{card.title}</h2>
+            <p class="mt-2 text-sm text-gray-600">{card.need}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 rounded-lg bg-gray-50 p-8 text-center">
+      <p class="text-gray-700">{applicationsIndex.ctaText}</p>
+      <a
+        href={selection.cta.link}
+        class="mt-4 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+      >
+        {selection.cta.label}
+      </a>
+    </div>
   </section>
 </Base>

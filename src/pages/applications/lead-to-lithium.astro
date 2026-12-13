@@ -1,13 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ModelList from '../../components/ModelList.astro';
+import { applicationScenarios, modelsFor, scenarioSections } from '../../content/applications';
+import { selection } from '../../content/home';
+
+const scenario = applicationScenarios.find((s) => s.slug === 'lead-to-lithium')!;
+const models = modelsFor(scenario.title);
+const description = scenario.intro[0];
 ---
 
-<Base
-  title="Lead-acid to lithium upgrade | Energy Storage Science"
-  description="Lead-acid to lithium upgrade. Details coming soon."
->
+<Base title={`${scenario.title} | Energy Storage Science`} description={description}>
   <section class="mx-auto max-w-5xl px-4 py-16 sm:py-24">
-    <h1 class="text-4xl font-bold tracking-tight">Lead-acid to lithium upgrade</h1>
-    <p class="mt-4 max-w-2xl text-gray-600">Details coming soon.</p>
+    <h1 class="text-4xl font-bold tracking-tight">{scenario.title}</h1>
+    {scenario.intro.map((paragraph) => (
+      <p class="mt-4 max-w-2xl text-lg text-gray-600">{paragraph}</p>
+    ))}
+
+    <h2 class="mt-12 text-2xl font-semibold">{scenarioSections.recommended}</h2>
+    <ModelList models={models} noModels={scenarioSections.noModels} />
+
+    <h2 class="mt-12 text-2xl font-semibold">{scenarioSections.whatWeNeed}</h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      {selection.items.map((item) => (
+        <li class="flex items-start gap-2 text-gray-700">
+          <span
+            class="mt-1 inline-block h-2 w-2 shrink-0 rounded-full bg-sky-600"
+            aria-hidden="true"
+          />
+          {item}
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href={selection.cta.link}
+      class="mt-10 inline-block rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+    >
+      {selection.cta.label}
+    </a>
   </section>
 </Base>
